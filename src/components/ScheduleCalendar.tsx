@@ -1,9 +1,48 @@
 import { Calendar } from "@/components/ui/calendar";
 import { Card } from "@/components/ui/card";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+interface Booking {
+  time: string;
+  description: string;
+  vehicle: string;
+}
 
 const ScheduleCalendar = () => {
   const [date, setDate] = useState<Date | undefined>(new Date());
+  const [schedules, setSchedules] = useState<Booking[]>([]);
+
+  useEffect(() => {
+    // Get bookings from localStorage
+    const getBookings = () => {
+      const storedBookings = localStorage.getItem("bookings");
+      if (storedBookings) {
+        const bookings = JSON.parse(storedBookings);
+        console.log("Retrieved bookings:", bookings);
+        return bookings;
+      }
+      return [];
+    };
+
+    // Filter bookings for selected date
+    const filterBookingsForDate = () => {
+      const allBookings = getBookings();
+      if (date) {
+        const selectedDate = date.toISOString().split('T')[0];
+        const filteredBookings = allBookings.filter((booking: any) => 
+          booking.date === selectedDate
+        ).map((booking: any) => ({
+          time: booking.time,
+          description: `${booking.airport} to ${booking.destination}`,
+          vehicle: "Mercedes-Benz S-Class", // Default vehicle assignment
+        }));
+        console.log("Filtered bookings for date:", selectedDate, filteredBookings);
+        setSchedules(filteredBookings);
+      }
+    };
+
+    filterBookingsForDate();
+  }, [date]);
 
   return (
     <Card className="p-6 animate-fade-in">
@@ -18,34 +57,29 @@ const ScheduleCalendar = () => {
           />
         </div>
         <div className="flex-1">
-          <h3 className="text-lg font-medium mb-4">Today's Schedule</h3>
+          <h3 className="text-lg font-medium mb-4">
+            {date ? date.toLocaleDateString('en-ZA', { 
+              weekday: 'long', 
+              year: 'numeric', 
+              month: 'long', 
+              day: 'numeric' 
+            })}
+          </h3>
           <div className="space-y-4">
-            {[
-              {
-                time: "09:00 AM",
-                description: "Airport Transfer - JNB to Sandton",
-                vehicle: "Mercedes-Benz S-Class",
-              },
-              {
-                time: "02:00 PM",
-                description: "City Tour - Johannesburg Highlights",
-                vehicle: "BMW X7",
-              },
-              {
-                time: "07:00 PM",
-                description: "Airport Transfer - CPT to V&A Waterfront",
-                vehicle: "Mercedes-Benz V-Class",
-              },
-            ].map((event, index) => (
-              <div
-                key={index}
-                className="p-4 border rounded-md hover:bg-muted/50 transition-colors"
-              >
-                <p className="font-medium text-primary">{event.time}</p>
-                <p className="text-sm text-muted-foreground">{event.description}</p>
-                <p className="text-sm text-muted-foreground">{event.vehicle}</p>
-              </div>
-            ))}
+            {schedules.length > 0 ? (
+              schedules.map((event, index) => (
+                <div
+                  key={index}
+                  className="p-4 border rounded-md hover:bg-muted/50 transition-colors"
+                >
+                  <p className="font-medium text-primary">{event.time}</p>
+                  <p className="text-sm text-muted-foreground">{event.description}</p>
+                  <p className="text-sm text-muted-foreground">{event.vehicle}</p>
+                </div>
+              ))
+            ) : (
+              <p className="text-sm text-muted-foreground">No schedules for this date</p>
+            )}
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/components/ui/use-toast";
+import { useToast } from "@/hooks/use-toast";
 import { calculateTransferPrice } from "@/lib/pricing";
 
 const locations = {
@@ -56,6 +56,24 @@ const Booking = () => {
 
   const handleBooking = () => {
     if (!price) return;
+    
+    // Get existing bookings or initialize empty array
+    const existingBookings = JSON.parse(localStorage.getItem("bookings") || "[]");
+    
+    // Add new booking
+    const selectedLocation = locations[airport].find(loc => loc.id === destination);
+    const newBooking = {
+      airport,
+      destination: selectedLocation?.name,
+      date,
+      time,
+      passengers,
+      price,
+    };
+    
+    // Save updated bookings
+    localStorage.setItem("bookings", JSON.stringify([...existingBookings, newBooking]));
+    console.log("Booking saved:", newBooking);
     
     toast({
       title: "Booking Confirmed",
