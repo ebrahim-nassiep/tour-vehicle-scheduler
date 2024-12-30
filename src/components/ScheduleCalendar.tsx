@@ -58,11 +58,11 @@ const ScheduleCalendar = () => {
         </div>
         <div className="flex-1">
           <h3 className="text-lg font-medium mb-4">
-            {date ? date.toLocaleDateString('en-ZA', { 
-              weekday: 'long', 
-              year: 'numeric', 
-              month: 'long', 
-              day: 'numeric' 
+            {date?.toLocaleDateString('en-ZA', {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
             })}
           </h3>
           <div className="space-y-4">
