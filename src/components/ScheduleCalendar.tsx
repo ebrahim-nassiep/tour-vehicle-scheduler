@@ -23,17 +23,17 @@ const ScheduleCalendar = () => {
             {[
               {
                 time: "09:00 AM",
-                description: "Airport Transfer - JFK to Manhattan",
+                description: "Airport Transfer - JNB to Sandton",
                 vehicle: "Mercedes-Benz S-Class",
               },
               {
                 time: "02:00 PM",
-                description: "City Tour - Manhattan Highlights",
+                description: "City Tour - Johannesburg Highlights",
                 vehicle: "BMW X7",
               },
               {
                 time: "07:00 PM",
-                description: "Airport Transfer - Manhattan to LGA",
+                description: "Airport Transfer - CPT to V&A Waterfront",
                 vehicle: "Mercedes-Benz V-Class",
               },
             ].map((event, index) => (
